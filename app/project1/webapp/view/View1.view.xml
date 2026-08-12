@@ -1,0 +1,350 @@
+<mvc:View
+    controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+>
+    <Page
+        title="{i18n>appTitle}"
+        class="invoicePage"
+    >
+        <customHeader>
+            <Toolbar class="appHeader">
+                <Title
+                    text="{i18n>appTitle}"
+                    class="appHeaderTitle"
+                />
+
+                <ToolbarSpacer />
+
+                <Label
+                    text="Document Type"
+                    class="documentTypeLabel"
+                />
+
+                <Select
+                    id="docTypeSelect"
+                    selectedKey="invoice"
+                    change="onDocumentTypeChange"
+                    class="documentTypeSelect"
+                >
+                    <items>
+                        <core:Item
+                            key="invoice"
+                            text="Invoice"
+                        />
+
+                        <core:Item
+                            key="custom"
+                            text="Certificate Extraction"
+                        />
+                    </items>
+                </Select>
+            </Toolbar>
+        </customHeader>
+        <content>
+            <!-- Upload Section -->
+            <VBox class="uploadSection sapUiMediumMarginTop">
+                <u:FileUploader
+                    id="fileUploader"
+                    name="invoiceFile"
+                    uploadUrl=""
+                    change="onFileChange"
+                    fileType="pdf,png,jpg,jpeg"
+                    placeholder="Choose an invoice PDF or image..."
+                    width="100%"
+                    class="invoiceUploader"
+                />
+                <HBox justifyContent="Center">
+                    <Button
+                        text="Upload &amp; Extract"
+                        type="Emphasized"
+                        width="15rem"
+                        press="onUploadPress"
+                        class="uploadButton"
+                    />
+                </HBox>
+                <BusyIndicator
+                    id="busyIndicator"
+                    visible="false"
+                    class="sapUiSmallMarginTop"
+                />
+            </VBox>
+
+            <!-- Extracted Data -->
+            <Panel
+                id="invoicePanel"
+                class="invoicePanel sapUiMediumMarginTop sapUiMediumMarginBottom"
+                visible="false"
+            >
+                <headerToolbar>
+                    <Toolbar class="panelToolbar">
+                        <Title
+                            text="Invoice Data"
+                            class="panelTitle"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+
+                <ScrollContainer
+                    width="100%"
+                    horizontal="true"
+                    vertical="false"
+                >
+                    <Table
+                        id="invoiceTable"
+                        class="invoiceTable"
+                        items="{/Invoices}"
+                        growing="true"
+                        width="100%"
+                    >
+                        <columns>
+                            <Column width="10rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://document-text" />
+                                    <Text
+                                        text="Invoice No."
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="10rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://calendar" />
+                                    <Text
+                                        text="Invoice Date"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="12rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://supplier" />
+                                    <Text
+                                        text="Vendor Name"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="18rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://map" />
+                                    <Text
+                                        text="Vendor Address"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="12rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://customer" />
+                                    <Text
+                                        text="Customer Name"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="18rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://home" />
+                                    <Text
+                                        text="Customer Address"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="10rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://sales-order" />
+                                    <Text
+                                        text="PO Number"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="8rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://money-bills" />
+                                    <Text
+                                        text="Currency"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="10rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://wallet" />
+                                    <Text
+                                        text="Total Amount"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="10rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon
+                                        src="sap-icon://expense-report"
+                                    />
+                                    <Text
+                                        text="Tax Amount"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="10rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://account" />
+                                    <Text
+                                        text="Net Amount"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="10rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://date-time" />
+                                    <Text
+                                        text="Due Date"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+
+                            <Column width="14rem">
+                                <HBox alignItems="Center">
+                                    <core:Icon
+                                        src="sap-icon://payment-approval"
+                                    />
+                                    <Text
+                                        text="Payment Terms"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{invoiceNumber}" />
+
+                                    <Text text="{invoiceDate}" />
+
+                                    <Text text="{vendorName}" />
+
+                                    <Text
+                                        text="{vendorAddress}"
+                                        wrapping="true"
+                                    />
+
+                                    <Text text="{customerName}" />
+
+                                    <Text
+                                        text="{customerAddress}"
+                                        wrapping="true"
+                                    />
+
+                                    <Text text="{purchaseOrder}" />
+
+                                    <Text text="{currency}" />
+
+                                    <Text text="{totalAmount}" />
+
+                                    <Text text="{taxAmount}" />
+
+                                    <Text text="{netAmount}" />
+
+                                    <Text text="{dueDate}" />
+
+                                    <Text text="{paymentTerms}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </ScrollContainer>
+            </Panel>
+            <!-- ======================================= -->
+            <!-- Education Document Result -->
+            <!-- ======================================= -->
+
+            <Panel
+                id="educationPanel"
+                class="invoicePanel sapUiMediumMarginTop sapUiMediumMarginBottom"
+                visible="true"
+            >
+                <headerToolbar>
+                    <Toolbar class="panelToolbar">
+                        <Title
+                            text="Education Data"
+                            class="panelTitle"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+
+                <ScrollContainer
+                    width="100%"
+                    horizontal="true"
+                    vertical="false"
+                >
+                    <Table
+                        id="educationTable"
+                        class="invoiceTable"
+                        items="{/EducationDocuments}"
+                        growing="true"
+                        width="100%"
+                    >
+                        <columns>
+                            <Column width="12rem">
+                                <Text text="Education Level" />
+                            </Column>
+
+                            <Column width="15rem">
+                                <Text text="Institution Name" />
+                            </Column>
+
+                            <Column width="15rem">
+                                <Text text="Specialization" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Marks" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="Passed Out Year" />
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{educationLevel}" />
+
+                                    <Text text="{institutionName}" />
+
+                                    <Text text="{specialization}" />
+
+                                    <Text text="{marks}" />
+
+                                    <Text text="{passedOutYear}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </ScrollContainer>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

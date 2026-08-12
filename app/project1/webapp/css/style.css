@@ -1,0 +1,298 @@
+/* Enter your custom styles here */
+/* =========================================================
+   GLOBAL PAGE
+   ========================================================= */
+
+.invoicePage {
+    background: #f5f7fa;
+}
+
+/* Page content */
+.invoicePage .sapMPageEnableScrolling {
+    background: #f5f7fa;
+}
+
+
+/* =========================================================
+   DOCUMENT TYPE SELECTOR
+   ========================================================= */
+
+#docTypeSelect {
+    margin: 1rem 1.5rem 0.5rem 1.5rem;
+}
+
+/* Make Select look like a professional control */
+.invoicePage .sapMSlt {
+    min-width: 15rem;
+    height: 2.75rem;
+    border-radius: 0.5rem;
+}
+
+
+/* =========================================================
+   UPLOAD SECTION
+   ========================================================= */
+
+.uploadSection {
+    background: #ffffff;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin: 1rem 1.5rem !important;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.06);
+
+    border: 1px solid #e5e7eb;
+}
+
+
+/* File uploader */
+.invoiceUploader {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+
+/* FileUploader button */
+.invoiceUploader .sapUiFupButton {
+    border-radius: 0.5rem;
+}
+
+
+/* Upload button */
+.uploadButton {
+    margin-top: 1rem;
+    min-height: 2.75rem;
+    border-radius: 0.5rem;
+}
+
+
+/* =========================================================
+   BUSY INDICATOR
+   ========================================================= */
+
+#busyIndicator {
+    margin-top: 1rem;
+}
+
+
+/* =========================================================
+   DATA PANELS
+   ========================================================= */
+
+.invoicePanel {
+    background: #ffffff;
+
+    border-radius: 0.75rem;
+
+    margin-left: 1.5rem !important;
+    margin-right: 1.5rem !important;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.06);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   PANEL HEADER
+   ========================================================= */
+
+.panelToolbar {
+    background: #ffffff !important;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    min-height: 3.5rem;
+}
+
+
+.panelTitle {
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+
+    color: #1f2937 !important;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.invoiceTable {
+    background: #ffffff;
+}
+
+
+/* Table header */
+.invoiceTable .sapMListTblHeaderCell {
+    background: #f8fafc;
+
+    border-bottom: 1px solid #dfe3e8;
+
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+
+/* Header text */
+.invoiceTable .sapMListTblHeaderCell .sapMText {
+    font-weight: 600;
+
+    color: #374151;
+
+    font-size: 0.85rem;
+}
+
+
+/* Table rows */
+.invoiceTable .sapMListTblRow {
+    background: #ffffff;
+
+    transition:
+        background-color 0.15s ease;
+}
+
+
+/* Row hover */
+.invoiceTable .sapMListTblRow:hover {
+    background: #f8fafc;
+}
+
+
+/* Table cell */
+.invoiceTable .sapMListTblCell {
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+
+    border-bottom: 1px solid #edf0f2;
+}
+
+
+/* Table cell text */
+.invoiceTable .sapMListTblCell .sapMText {
+    color: #374151;
+
+    font-size: 0.875rem;
+}
+
+
+/* =========================================================
+   TABLE ICONS
+   ========================================================= */
+
+.invoiceTable .sapUiIcon {
+    color: #64748b;
+
+    font-size: 1rem;
+}
+
+
+/* =========================================================
+   SCROLL CONTAINER
+   ========================================================= */
+
+.invoicePanel .sapMScrollCont {
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   EMPTY / GENERAL LIST STYLING
+   ========================================================= */
+
+.invoiceTable .sapMListNoData {
+    color: #6b7280;
+
+    padding: 2rem;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .uploadSection {
+        margin: 0.75rem !important;
+        padding: 1rem;
+    }
+
+    .invoicePanel {
+        margin-left: 0.75rem !important;
+        margin-right: 0.75rem !important;
+    }
+
+    .invoicePage .sapMSlt {
+        width: calc(100% - 1.5rem);
+        margin-left: 0.75rem;
+    }
+
+    .uploadButton {
+        width: 100% !important;
+    }
+}
+
+
+/* =========================================================
+   APPLICATION HEADER
+   ========================================================= */
+
+.appHeader {
+    background: #ffffff !important;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+
+    min-height: 4rem;
+
+    box-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+
+.appHeaderTitle {
+    font-size: 1.2rem !important;
+
+    font-weight: 600 !important;
+
+    color: #1f2937 !important;
+}
+
+
+.documentTypeLabel {
+    margin-right: 0.5rem;
+
+    color: #6b7280;
+
+    font-size: 0.85rem;
+}
+
+
+.documentTypeSelect {
+    min-width: 13rem;
+}
+
+.uploadSection {
+    position: relative;
+}
+
+.uploadSection::before {
+    content: "Upload Document";
+
+    display: block;
+
+    font-size: 1.1rem;
+
+    font-weight: 600;
+
+    color: #1f2937;
+
+    margin-bottom: 1rem;
+}

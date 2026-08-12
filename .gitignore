@@ -1,0 +1,95 @@
+.env
+test.http
+db.sqlite
+# Node.js dependencies
+
+node_modules/
+
+
+# CAP deployment/generated content
+
+gen/
+
+resources.mtar
+
+mta_archives/
+
+
+# Logs
+
+logs/
+
+*.log
+
+npm-debug.log*
+
+yarn-debug.log*
+
+yarn-error.log*
+
+
+# Environment variables
+
+.env
+
+.env.*
+
+
+# BAS / VS Code settings
+
+.vscode/
+
+.project.json
+
+
+# Temporary files
+
+tmp/
+
+temp/
+
+*.tmp
+
+
+# OS files
+
+.DS_Store
+
+Thumbs.db
+
+
+# Coverage reports
+
+coverage/
+
+
+# Build output
+
+dist/
+
+build/
+
+
+# SQLite databases (if used locally)
+
+*.db
+
+*.sqlite
+
+
+# CDS generated files
+
+.cds_gen/
+
+
+# Java targets (if applicable)
+
+target/
+
+
+# UI5 cache files
+
+.ui5/
+
+
+# Cloud Foundry local artifacts
